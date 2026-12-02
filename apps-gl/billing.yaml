@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sim-billing
+  labels: { app: sim-billing }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: sim-billing }
+  template:
+    metadata:
+      labels: { app: sim-billing }
+    spec:
+      containers:
+        - name: billing
+          image: ghcr.io/hoorayhenry/enclave-sim-billing:6837069aad46e2e5def1226ae6648ccac9379d44
+          ports: [{ containerPort: 8080 }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sim-billing
+spec:
+  selector: { app: sim-billing }
+  ports: [{ port: 80, targetPort: 8080 }]
