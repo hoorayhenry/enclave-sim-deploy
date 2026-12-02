@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: billing
-          image: ghcr.io/hoorayhenry/enclave-sim-billing:6837069aad46e2e5def1226ae6648ccac9379d44
+          image: registry.gitlab.com/synagefold-group/enclave-sim/billing:1e9f9dd3ca886e28dc525e3aca01f21dd10e8d97
           ports: [{ containerPort: 8080 }]
           resources:
             requests: { cpu: 10m, memory: 16Mi }
