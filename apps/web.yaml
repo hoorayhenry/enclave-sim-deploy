@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sim-web
+  labels: { app: sim-web }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: sim-web }
+  template:
+    metadata:
+      labels: { app: sim-web }
+    spec:
+      containers:
+        - name: web
+          image: ghcr.io/hoorayhenry/enclave-sim-webatest
+          ports: [{ containerPort: 8080 }]
+          resources:
+            requests: { cpu: 10m, memory: 16Mi }
+            limits: { cpu: 100m, memory: 64Mi }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: sim-web
+spec:
+  selector: { app: sim-web }
+  ports: [{ port: 80, targetPort: 8080 }]
