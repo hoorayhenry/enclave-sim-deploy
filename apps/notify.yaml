@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: notify
-          image: ghcr.io/hoorayhenry/enclave-sim-notify:latest
+          image: ghcr.io/hoorayhenry/enclave-sim-notify:3ac348d5c03db76ff0190f6427cbf9294ed6f8c5
           ports: [{ containerPort: 8080 }]
           resources:
             requests: { cpu: 10m, memory: 16Mi }

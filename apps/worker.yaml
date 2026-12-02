@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
         - name: worker
-          image: ghcr.io/hoorayhenry/enclave-sim-worker:latest
+          image: ghcr.io/hoorayhenry/enclave-sim-worker:6837069aad46e2e5def1226ae6648ccac9379d44
           ports: [{ containerPort: 8080 }]
           resources:
             requests: { cpu: 10m, memory: 16Mi }
